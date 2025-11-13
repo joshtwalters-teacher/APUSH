@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APUSH Information Poster</title>
+    <!-- Importing Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importing Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6; /* A soft, neutral background */
+        }
+        .poster-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: #ffffff;
+            border-radius: 1.5rem; /* More rounded corners */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+        .poster-header {
+            /* Updated background to a white base with corner gradients */
+            background: #ffffff;
+            color: #0a3161; /* Changed text to blue for readability on white */
+            padding: 2.5rem;
+            text-align: center;
+            border-bottom: 2px solid #e5e7eb; /* Light gray border */
+            position: relative; /* For pseudo-element positioning */
+            overflow: hidden; /* To contain the gradients */
+        }
+        /* Pseudo-elements for corner "paint" effects */
+        .poster-header::before,
+        .poster-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 60%; /* How far the "paint" comes in */
+            z-index: 0; /* Behind the text */
+            opacity: 0.8; /* Softer look */
+        }
+        /* Top-left blue "splash" */
+        .poster-header::before {
+            left: 0;
+            background: radial-gradient(at top left, #0a3161 0%, transparent 70%);
+        }
+        /* Top-right red "splash" */
+        .poster-header::after {
+            right: 0;
+            background: radial-gradient(at top right, #b22234 0%, transparent 70%);
+        }
+
+        /* New styles for stars */
+        .header-stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: #ffd700; /* Gold-ish color for stars */
+            z-index: 1; /* Above corners, below text */
+            opacity: 0.6; /* Softer, more blended look */
+            overflow: hidden; /* Don't let stars bleed out */
+        }
+
+        /* Create scattered stars using a single star and text-shadow */
+        /* We position the 'star' off-screen and just use its shadows */
+        .header-stars::before {
+            content: '★';
+            position: absolute;
+            top: 10px;
+            left: -100px; /* Position base star off-screen */
+            font-size: 1.25rem;
+            /* A bunch of shadows to act as more stars */
+            text-shadow: 
+                /* Left side */
+                100px 40px 0,
+                160px 80px 0,
+                240px 30px 0,
+                320px 70px 0,
+                410px 45px 0,
+                /* Right side (using pixel values from left) */
+                600px 25px 0,
+                670px 80px 0,
+                750px 40px 0,
+                820px 75px 0,
+                900px 30px 0;
+        }
+
+
+        .poster-header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            line-height: 1;
+            /* Added text shadow to make it pop against the gradient */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1); 
+            position: relative; /* Ensure text is on top */
+            z-index: 2; /* Ensure text is on top of stars */
+        }
+        .poster-header p {
+            font-size: 1.25rem;
+            font-weight: 600; /* Made it slightly bolder */
+            opacity: 0.9;
+            margin-top: 0.5rem;
+            color: #0a3161; /* Ensured this text is also blue */
+            position: relative; /* Ensure text is on top */
+            z-index: 2; /* Ensure text is on top of stars */
+        }
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            stroke-width: 2;
+        }
+        .warning-box {
+            background-color: #fffbeb; /* Light yellow */
+            border: 2px solid #fde047; /* Brighter yellow border */
+            color: #b45309; /* Amber text */
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+        }
+        .warning-box h3 {
+            color: #92400e; /* Darker amber for heading */
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+        }
+        .warning-box ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-top: 0.75rem;
+        }
+        .grade-pie-chart {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            /* UPDATED: Conic gradient with patriotic colors */
+            background: conic-gradient(
+                #0d47a1 0% 45%,      /* Tests: 45% (Dark Blue) */
+                #b91c1c 45% 70%,     /* Quizzes: 25% (Red) */
+                #60a5fa 70% 90%,     /* Performance/Final: 20% (Light Blue) */
+                #e5e7eb 90% 100%    /* Classroom: 10% (Light Gray/White) */
+            );
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+        <!-- Poster Header -->
+        <div class="poster-header">
+            <div class="header-stars"></div> <!-- New element for stars -->
+            <h1>Advanced Placement U.S. History</h1>
+            <p>(APUSH)</p>
+        </div>
+        
+        <div class="p-6 md:p-10 lg:p-12">
+            
+            <!-- Instructors and Intro -->
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Are You Ready to Take the Challenge?</h2>
+                
+                <!-- Quote from original PDF -->
+                <p class="text-xl italic text-gray-700 mt-4">"Take APUSH! Don't compromise on your Junior year!"</p>
+                <p class="text-md font-semibold text-gray-600 mt-1">- Henry Clay, The Great Compromiser</p>
+
+                <p class="text-xl font-semibold text-gray-900 mt-8">Your Instructors: J. Walters, J. Hughes, & J. Reason</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left Column: Expectations & Warning -->
+                <div class="lg:col-span-2 space-y-8">
+                    
+                    <!-- Before You Sign Up -->
+                    <section>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                            <!-- Alert Triangle Icon -->
+                            <svg class="section-icon mr-3 text-red-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            Before You Sign Up...
+                        </h2>
+                        <div class="bg-red-50 border-l-4 border-red-500 text-red-800 p-6 rounded-r-lg shadow-md">
+                            <h3 class="text-xl font-bold mb-2">This is a College-Level Course.</h3>
+                            <p class="text-lg font-semibold">This course and the exam are HARDER than AP World.</p>
+                            <p class="mt-2">It is far more detailed, and the writing requirements are more stringent. Expect immense challenges. We are here to help, but not hold your hand.</p>
+                            <p class="mt-2 font-bold">When you make this choice, you are in it for the year!</p>
+                        </div>
+                    </section>
+
+                    <!-- What to Expect -->
+                    <section>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                            <!-- Clipboard List Icon -->
+                            <svg class="section-icon mr-3 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                            </svg>
+                            What to Expect
+                        </h2>
+                        <ul class="list-disc list-outside space-y-3 pl-6 text-lg text-gray-700">
+                            <li>You will <span class="font-bold text-blue-800">self-teach Periods 1 & 2</span> as part of the Summer Assignment.</li>
+                            <li>You will take <span class="font-bold text-blue-800">1-2 reading quizzes per week</span> BEFORE we cover the material in class.</li>
+                            <li>Homework is, on average, <span class="font-bold text-blue-800">20 minutes a night</span> (some more, some less).</li>
+                            <li>Most of your grade will be quizzes and tests. <span class="font-bold">You MUST study.</span></li>
+                            <li>This is a <span class="font-bold text-blue-800">lecture-based course.</span> Be ready to take quality notes and stay with us!</li>
+                        </ul>
+                    </section>
+
+                    <!-- Why Take APUSH? -->
+                    <section>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                            <!-- Sparkles Icon -->
+                            <svg class="section-icon mr-3 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                            </svg>
+                            Why Take APUSH?
+                        </h2>
+                        <ul class="list-disc list-outside space-y-3 pl-6 text-lg text-gray-700">
+                            <li>Prepare for the AP U.S. History Exam.</li>
+                            <li>Analyze and discuss major social, cultural, economic, and political trends in U.S. History.</li>
+                            <li>Relate major historical themes to current developments.</li>
+                            <li>Acquire and utilize analytical thinking and writing skills.</li>
+                            <li>Develop an appreciation for the humanities.</li>
+                        </ul>
+                    </section>
+
+                </div>
+                
+                <!-- Right Column: Rosie & Grading -->
+                <div class="lg:col-span-1 space-y-8">
+                    
+                    <!-- Rosie the Riveter Image -->
+                    <section class="text-center">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/We_Can_Do_It%21.jpg/800px-We_Can_Do_It%21.jpg" 
+                             alt="Rosie the Riveter 'We Can Do It!' poster" 
+                             class="rounded-xl shadow-lg w-full object-cover h-[500px]">
+                        <p class="text-sm text-gray-500 mt-2">"We Can Do It!"</p>
+                    </section>
+
+                    <!-- How You're Graded -->
+                    <section>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                            <!-- Chart Pie Icon -->
+                            <svg class="section-icon mr-3 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                            </svg>
+                            How You're Graded
+                        </h2>
+                        <div class="flex flex-col sm:flex-row lg:flex-col items-center gap-6">
+                            <div class="grade-pie-chart flex-shrink-0" title="Grading Breakdown Chart"></div>
+                            <!-- UPDATED: Legend with patriotic colors -->
+                            <ul class="space-y-2 text-lg font-medium text-gray-700 flex-grow">
+                                <li><span class="inline-block w-4 h-4 rounded-full mr-2" style="background-color: #0d47a1"></span><span class="font-bold">Tests:</span> 45%</li>
+                                <li><span class="inline-block w-4 h-4 rounded-full bg-red-700 mr-2"></span><span class="font-bold">Quizzes:</span> 25%</li>
+                                <li><span class="inline-block w-4 h-4 rounded-full bg-blue-400 mr-2"></span><span class="font-bold">Performance & Final:</span> 20%</li>
+                                <li><span class="inline-block w-4 h-4 rounded-full bg-gray-200 mr-2 border border-gray-400"></span><span class="font-bold">Classroom:</span> 10%</li>
+                            </ul>
+                        </div>
+                        <p class="text-center font-semibold text-gray-800 mt-4 text-lg">Most of your grades are reading quizzes and tests.</p>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Footer: Textbook -->
+            <footer class="text-center border-t border-gray-200 pt-8 mt-12">
+                <h3 class="text-lg font-semibold text-gray-800">Required Textbook</h3>
+                <p class="text-gray-600 text-lg">Fabric of a Nation</p>
+                <p class="text-sm text-gray-500 mt-1">(You will get a hard copy AND digital access)</p>
+            </footer>
+
+        </div>
+    </div>
+
+</body>
+</html>
+
